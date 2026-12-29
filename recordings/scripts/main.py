@@ -232,5 +232,8 @@ def process_call_recording(audio_file, hf_auth_token):
 # Example usage
 if __name__ == "__main__":
     audio_file = "./sounds/Call02.wav"  # Your updated path
-    hf_auth_token = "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"  # Your Hugging Face token
+    placeholder = "XXXXXXXXXXXXXXXXXXXXXXXXXX"
+    hf_auth_token = os.environ.get("HF_TOKEN", placeholder).strip()
+    if not hf_auth_token or hf_auth_token == placeholder:
+        raise SystemExit("Set HF_TOKEN to a Hugging Face read token before running this script.")
     process_call_recording(audio_file, hf_auth_token)

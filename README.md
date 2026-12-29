@@ -87,6 +87,7 @@ This project provides a complete solution for analyzing call center recordings. 
 5. **Configure Hugging Face token**
    - Accept terms at: https://hf.co/pyannote/speaker-diarization
    - Get your token from: https://huggingface.co/settings/tokens
+   - Set the environment variable `HF_TOKEN` in the shell that runs the scripts. Use a read token with access to the required model. The sample value `XXXXXXXXXXXXXXXXXXXXXXXXXX` is a placeholder.
 
 6. **Create sounds directory**
    ```bash
@@ -112,11 +113,11 @@ Once running, access interactive docs at:
 ### Example API Request
 
 ```bash
-curl -X POST "http://localhost:8000/analyze-call/" \
+printf '%s' "$HF_TOKEN" | curl -X POST "http://localhost:8000/analyze-call/" \
   -H "accept: application/json" \
   -H "Content-Type: multipart/form-data" \
   -F "file=@path/to/your/audio.wav" \
-  -F "hf_auth_token=your_hugging_face_token"
+  -F "hf_auth_token=<-"
 ```
 
 ### Running Scripts Directly
@@ -217,8 +218,7 @@ Key packages:
 
 ## Security Notes
 
-- Store Hugging Face tokens securely (use environment variables)
-- The `hf_auth_token` is currently hardcoded in scripts - update before production
+- Keep real tokens in your shell environment or a secrets manager. The CLI reads `HF_TOKEN`. The API accepts a token from the caller in the `hf_auth_token` form field.
 - CORS is enabled for all origins in development - restrict for production
 
 ## Troubleshooting
